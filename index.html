@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barışalım mı? 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ff8ab6; --sky:#8fd3ff; --violet:#8a5cff; --ink:#0a0420;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:"Nunito", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:#fff; overflow:hidden;
+      background: radial-gradient(1200px 800px at 15% 20%, rgba(255,255,255,.18), transparent),
+                  linear-gradient(120deg, #121129, #0b0a22 40%, #09061a);
+    }
+    .fog{position:fixed; inset:-20%; filter: blur(60px) saturate(1.1); opacity:.55; z-index:-1}
+    .f1{background: radial-gradient(45% 45% at 20% 30%, var(--pink), transparent 60%); animation: drift1 24s ease-in-out infinite}
+    .f2{background: radial-gradient(45% 45% at 80% 70%, var(--sky), transparent 60%); animation: drift2 28s ease-in-out infinite}
+    .f3{background: radial-gradient(40% 40% at 50% 50%, var(--violet), transparent 70%); mix-blend-mode: screen; animation: drift3 32s ease-in-out infinite}
+    @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(6%, -4%)}}
+    @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-6%, 5%)}}
+    @keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(2%, -6%)}}
+
+    .stage{min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:24px}
+    .title{font-family:"Pacifico", cursive; font-size:clamp(32px, 8vw, 80px); letter-spacing:.5px; text-align:center;
+           text-shadow: 0 6px 30px rgba(255,255,255,.18), 0 0 40px rgba(168,92,255,.45)}
+
+    .btns{position:relative; width:min(780px,92vw); display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap}
+    .btn{cursor:pointer; border:none; border-radius:999px; padding:16px 28px; font-weight:900; letter-spacing:.4px;
+         font-size:clamp(18px,4.5vw,26px); transition: transform .25s ease, box-shadow .15s ease, background .15s ease, opacity .2s;
+         backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)}
+
+    #yesBtn{ color:#0b061a; background:linear-gradient(90deg, #ffd1e4, #b9e7ff); box-shadow:0 12px 36px rgba(255,173,204,.35); transform:scale(1); position:relative; z-index:2}
+    #yesBtn:hover{ transform:translateY(-2px) scale(1.04); box-shadow:0 18px 48px rgba(255,173,204,.55)}
+    #noBtn{ position:fixed; color:#fff; background:linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.18); box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+    .yes-full{ position:fixed !important; inset:0; margin:0; border-radius:0; width:100vw; height:100vh; display:flex; align-items:center; justify-content:center;
+               background: radial-gradient(1000px 700px at 50% 50%, rgba(255,255,255,.2), transparent), linear-gradient(120deg, #ffd1e4, #b9e7ff);
+               font-size:clamp(40px, 12vw, 120px) !important; transform:none !important; box-shadow:none !important; }
+    .yes-full::after{ content:""; position:absolute; inset:0; background: radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,.25), transparent 70%); animation:pulse 2.2s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.65} 100%{opacity:.35}}
+
+    .overlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index:4}
+    .card{ background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); border:1px solid rgba(255,255,255,.2); padding:32px 28px; border-radius:28px; text-align:center; width:min(800px,92vw); box-shadow:0 14px 60px rgba(0,0,0,.55)}
+    .card h2{ margin:0 0 10px; font-weight:900; font-size:clamp(26px,6.5vw,46px); color:#ffd1e4; text-shadow:0 0 10px rgba(255,255,255,.6);}
+    .card p{ margin:0; opacity:.95; font-size:clamp(16px,3.8vw,20px); color:#ffffff; text-shadow:0 0 8px rgba(255,255,255,.4);}
+
+    .confetti{position:fixed; inset:0; pointer-events:none; z-index:5}
+    .confetti span{position:absolute; font-size:18px; will-change:transform,opacity; filter:drop-shadow(0 0 6px rgba(255,255,255,.75))}
+
+    .safe{position:fixed; left:50%; top:56%; transform:translate(-50%,-50%); width:60vw; height:40vh; z-index:-1}
+  </style>
+</head>
+<body>
+  <div class="fog f1"></div>
+  <div class="fog f2"></div>
+  <div class="fog f3"></div>
+
+  <div class="stage" aria-live="polite">
+    <div class="title">Barışalım mı? 💗</div>
+    <div class="btns">
+      <button id="yesBtn" class="btn" aria-label="Evet">Evet</button>
+      <button id="noBtn" class="btn" aria-label="Hayır">Hayır</button>
+    </div>
+  </div>
+
+  <div class="safe" aria-hidden="true"></div>
+  <div class="confetti" id="confetti"></div>
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <h2>Yaşasın! 🎉</h2>
+      <p>Kemal & Fatma — sonsuza dek sevişin💞</p>
+    </div>
+  </div>
+
+  <audio id="bgm" preload="none">
+    <source src="https://cdn.pixabay.com/audio/2022/09/28/audio_5a8a3d2b2d.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+(function(){
+  const yes = document.getElementById('yesBtn');
+  const no = document.getElementById('noBtn');
+  const overlay = document.getElementById('overlay');
+  const conf = document.getElementById('confetti');
+  const bgm = document.getElementById('bgm');
+  let scale = 1;
+  let lockedFull = false;
+
+  const bootAudio = ()=>{ bgm.volume = 0.35; bgm.play().catch(()=>{}); window.removeEventListener('pointerdown', bootAudio); };
+  window.addEventListener('pointerdown', bootAudio, {once:true});
+
+  function placeNoInitial(){
+    const r = yes.getBoundingClientRect();
+    const x = Math.min(window.innerWidth - r.width - 40, Math.max(20, r.right + 16));
+    const y = r.top + (Math.random()*40 - 20);
+    Object.assign(no.style, {position:'fixed', left: x + 'px', top: y + 'px'});
+  }
+  placeNoInitial();
+  window.addEventListener('resize', placeNoInitial);
+
+  function runAway(){
+    if(!lockedFull){
+      scale = Math.min(scale * 1.3, 32); // büyüme hızı ayarlandı (önceki x1.0 idi)
+      yes.style.transform = `scale(${scale})`;
+      if(scale >= 8){
+        yes.classList.add('yes-full');
+        lockedFull = true;
+        no.style.opacity = 0; no.style.pointerEvents = 'none';
+      }
+    }
+    const safe = document.querySelector('.safe').getBoundingClientRect();
+    const w = no.offsetWidth || 120; const h = no.offsetHeight || 46;
+    const margin = 12; let x,y,tries=0;
+    do{
+      x = Math.random()*(innerWidth - w - margin*2) + margin;
+      y = Math.random()*(innerHeight - h - margin*2) + margin;
+      tries++;
+    }while(tries < 60 && x>safe.left-w && x<safe.right && y>safe.top-h && y<safe.bottom);
+    Object.assign(no.style, {left: x + 'px', top: y + 'px'});
+  }
+
+  ['pointerover','pointerdown','mouseenter','touchstart'].forEach(evt => {
+    no.addEventListener(evt, (e)=>{ e.preventDefault(); runAway(); });
+  });
+
+  yes.addEventListener('click', ()=>{
+    overlay.style.display = 'flex';
+    confetti(42);
+  });
+
+  function confetti(n){
+    const emojis = ['💖','💘','💝','💕','💗','✨'];
+    for(let i=0;i<n;i++){
+      const s=document.createElement('span');
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = (40 + Math.random()*20) + 'vh';
+      const dur = 1400 + Math.random()*1400;
+      const dx = (Math.random()-.5)*160;
+      const dy = - (80 + Math.random()*200);
+      conf.appendChild(s);
+      s.animate([
+        { transform:'translate(0,0) scale(1)', opacity:1 },
+        { transform:`translate(${dx}px, ${dy}px) scale(${1.3+Math.random()*0.5})`, opacity:0 }
+      ], { duration: dur, easing:'cubic-bezier(.2,.7,.2,1)' });
+      setTimeout(()=> s.remove(), dur);
+    }
+  }
+})();
+</script>
+</body>
+</html>
